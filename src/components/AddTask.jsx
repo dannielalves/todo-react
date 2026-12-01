@@ -21,14 +21,14 @@ const AddTask = ({ondAddTaskSubmit}) => {
                     setDescription("")
                     return alert('Preencha o título e a descrição da tarefa')
                     
-                } else {
-                    () => {ondAddTaskSubmit(title, description);
-                }
+                };
+                
+                ondAddTaskSubmit(title, description);
 
                 //limpar imputs    
-                setTitle(""), setDescription("")}}
+                setTitle(""), setDescription("")}
             } 
-                className="bg-slate-500 text-white px-4 py-2 rounded-m font-medium" type="button">Adicionar</button>
+                className="bg-slate-500 text-white px-4 py-2 rounded-m font-medium" type="button" >Adicionar</button>
             </div>
             <h1 className="text-3xl text-slate-100 font-bold text-center mb-5">Lista de Tarefas</h1>
         </>

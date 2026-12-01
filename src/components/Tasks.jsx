@@ -1,8 +1,16 @@
 import PropTypes from "prop-types";
 import { HiChevronRight } from "react-icons/hi";
 import { Trash } from 'lucide-react';
+import { useNavigate } from "react-router-dom";
 
 const Tasks = ({tasks, toggleTask, onDeleteTeskClick}) => {
+
+  const navigate = useNavigate();
+
+  function onSeeDetailsClick() {
+    navigate(`/task?title=${tasks.title}&description=${tasks.description}`)
+  }
+
   return (
     <>
       <ul className="space-y-4 px-4 py-2 bg-slate-200 shadow">
@@ -10,7 +18,7 @@ const Tasks = ({tasks, toggleTask, onDeleteTeskClick}) => {
             <button onClick={() => toggleTask(tasks.id)} className={`text-left bg-slate-400 w-full text-white p-2 rounded-md ${tasks.isCompleted && "line-through"}`} >
               {tasks.isCompleted ? "✅" : "❌"}   {tasks.title}
             </button>
-            <button className="bg-slate-400 text-white p-2 rounded-md "><HiChevronRight /></button>
+            <button onClick={() => onSeeDetailsClick()} className="bg-slate-400 text-white p-2 rounded-md "><HiChevronRight /></button>
             <button onClickCapture={() => onDeleteTeskClick(tasks.id)} className="bg-slate-400 text-white p-2 rounded-md "><Trash /></button>
            </li>
       </ul>
