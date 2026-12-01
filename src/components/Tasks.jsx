@@ -5,10 +5,15 @@ import { useNavigate } from "react-router-dom";
 
 const Tasks = ({tasks, toggleTask, onDeleteTeskClick}) => {
 
+  
   const navigate = useNavigate();
 
   function onSeeDetailsClick() {
-    navigate(`/task?title=${tasks.title}&description=${tasks.description}`)
+    const query = new URLSearchParams();
+    query.set('title', tasks.title)
+    query.set('description', tasks.description)
+
+    navigate(`/task?${query.toString()}`)
   }
 
   return (
