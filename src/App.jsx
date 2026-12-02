@@ -1,35 +1,11 @@
 import Tasks from "./components/Tasks";
 import AddTask from "./components/AddTask";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function App() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Estudar programação",
-      description: "Estudar programação para ser um Full Stack Developer",
-      isCompleted: false,
-    },
-    {
-      id: 2,
-      title: "Estudar Inglês",
-      description: "Estudar inglês para ser biligue ",
-      isCompleted: false,
-    },
-    {
-      id: 3,
-      title: "Ler um livro",
-      description:
-        "Ler um livro para melhorar meus conhecimentos e concentração",
-      isCompleted: true,
-    },
-    {
-      id: 4,
-      title: "Assitir uma série",
-      description: "Assitir uma série para se distrair e relaxar",
-      isCompleted: true,
-    },
-  ]);
+  const [tasks, setTasks] = useState(
+    JSON.parse(localStorage.getItem('tasks')) || []
+  );
 
   function toggleTask(TaskId) {
     const newTasks = tasks.map((task) => {
@@ -56,6 +32,12 @@ function ondAddTaskSubmit(title, description) {
       }
     setTasks([...tasks, newTask])
 }
+
+//useEffect recebe como primeiro parametro uma função e como segundo parametro um array de dependencias, se o array estiver vazio a função será executada apenas uma vez quando o componente for montado, se o array tiver alguma dependencia a função será executada sempre que a dependencia mudar.
+useEffect(() => {
+  //Atualizar o localStorage com as tarefas
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}, [tasks]);
 
 
   return (
