@@ -1,5 +1,5 @@
 import { useState } from "react"
-
+import { CalendarPlus } from 'lucide-react';
 
 const AddTask = ({ondAddTaskSubmit}) => {
 
@@ -28,7 +28,7 @@ const AddTask = ({ondAddTaskSubmit}) => {
                 //limpar imputs    
                 setTitle(""), setDescription("")}
             } 
-                className="bg-slate-500 text-white px-4 py-2 rounded-m font-medium" type="button" >Adicionar</button>
+                className="bg-slate-500 text-white px-4 py-2 rounded-m font-medium"><span className="justify-center flex item center gap-2">Adicionar <CalendarPlus/></span> </button>
             </div>
             <h1 className="text-3xl text-slate-100 font-bold text-center mb-5">Lista de Tarefas</h1>
         </>

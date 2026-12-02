@@ -12,6 +12,7 @@ const Tasks = ({tasks, toggleTask, onDeleteTeskClick}) => {
     const query = new URLSearchParams();
     query.set('title', tasks.title)
     query.set('description', tasks.description)
+    query.set('status', tasks.isCompleted ? 'Concluída' : 'Pendente')
 
     navigate(`/task?${query.toString()}`)
   }
